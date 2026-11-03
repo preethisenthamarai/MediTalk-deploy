@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 // In dev, forward API + websocket traffic to the Express server so the browser sees one origin (no CORS pain).
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react()],
   server: {
     port: 5173,

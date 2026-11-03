@@ -113,8 +113,29 @@ npm run build     # builds client/dist
 npm start         # Express serves the API, sockets AND the built React app on one port
 ```
 
-* **Single service (easiest, e.g. Render):** build command `npm run install:all && npm run build`, start command `npm start`, set the `server/.env` values as environment variables, set `CLIENT_ORIGIN` to your public URL, `NODE_ENV=production`.
-* **Split (Vercel/Netlify + Render):** set `VITE_API_URL=https://your-api.onrender.com/api` and `VITE_SOCKET_URL=https://your-api.onrender.com` at client build time, and `CLIENT_ORIGIN=https://your-site` on the server.
+### GitHub Pages frontend + Render API
+
+GitHub Pages hosts only the React frontend; it cannot run the Express API or MongoDB. This repository includes a GitHub Actions workflow for the frontend and a Render Blueprint for the API.
+
+1. Create a **new empty public GitHub repository** named `MediTalk-deploy` without a README, license, or gitignore.
+2. From this project's root, commit only the deployment changes and push the existing `main` branch to the new repository (replace `preethisenthamarai` if needed):
+
+   ```bash
+   git add README.md client/vite.config.js client/src/main.jsx .github/workflows/deploy-pages.yml render.yaml
+   git commit -m "Configure GitHub Pages and Render deployment"
+   git remote add deploy https://github.com/preethisenthamarai/MediTalk-deploy.git
+   git push -u deploy main
+   ```
+3. In the new repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**.
+4. In **Settings → Secrets and variables → Actions → Variables**, add:
+   - `VITE_API_URL`: `https://<your-render-service>.onrender.com/api`
+   - `VITE_SOCKET_URL`: `https://<your-render-service>.onrender.com`
+5. In Render, create a Blueprint from the repository using `render.yaml`. Create a MongoDB Atlas database and provide its connection string as `MONGODB_URI` in the Render service environment. The Blueprint generates separate JWT secrets. Keep these values private.
+6. After the Render service is live, use its URL in the two GitHub repository variables above, then run the **Deploy frontend to GitHub Pages** workflow. The app URL will be `https://preethisenthamarai.github.io/MediTalk-deploy/`.
+
+The Render service allows the GitHub Pages origin `https://preethisenthamarai.github.io`. If you deploy the frontend under a different GitHub account, update `CLIENT_ORIGIN` in `render.yaml` to that account's `https://<owner>.github.io` origin and redeploy. Do not commit `server/.env` or use real patient data.
+
+For a single-service deployment, use the Express server to serve `client/dist` and set `CLIENT_ORIGIN` to that service's public URL. For split hosting on another frontend platform, set `VITE_API_URL` and `VITE_SOCKET_URL` at build time and set `CLIENT_ORIGIN` to the frontend's origin.
 * Camera and microphone only work over **HTTPS** (localhost is exempt). Render, Vercel and Netlify provide HTTPS automatically.
 
 ## Known limitations (be upfront about these in your review)

@@ -11,7 +11,7 @@ import './styles.css';
 // Note: React.StrictMode is intentionally not used - it double-mounts effects in dev,
 // which would open two camera streams / sockets in the consultation room.
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <AuthProvider>
       <App />
     </AuthProvider>
