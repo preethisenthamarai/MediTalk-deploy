@@ -127,7 +127,7 @@ GitHub Pages hosts only the React frontend; it cannot run the Express API or Mon
    git push -u deploy main
    ```
 3. In the new repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**.
-4. In **Settings → Secrets and variables → Actions → Variables**, add:
+4. To enable app features that use the API, in **Settings → Secrets and variables → Actions → Variables**, add:
    - `VITE_API_URL`: `https://<your-render-service>.onrender.com/api`
    - `VITE_SOCKET_URL`: `https://<your-render-service>.onrender.com`
 5. In Render, create a Blueprint from the repository using `render.yaml`. Create a MongoDB Atlas database and provide its connection string as `MONGODB_URI` in the Render service environment. The Blueprint generates separate JWT secrets. Keep these values private.
