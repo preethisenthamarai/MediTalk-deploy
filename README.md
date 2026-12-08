@@ -22,16 +22,6 @@ npm run seed            # demo users, languages, starter glossary
 npm run dev             # API on :5000, web app on http://localhost:5173
 ```
 
-Demo accounts (created by the seed script, **delete before any public deployment**):
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@telemed.test | Admin@12345 |
-| Clinician (English) | doctor@telemed.test | Doctor@12345 |
-| Patient (Tamil) | patient.ta@telemed.test | Patient@12345 |
-| Patient (Spanish) | patient.es@telemed.test | Patient@12345 |
-| Interpreter | interpreter@telemed.test | Interp@12345 |
-
 ### Try the full flow (about 3 minutes)
 1. Window A: log in as **patient.ta**, open **Book visit**, choose Dr. Priya, pick a time, submit.
 2. Window B (another browser or private window): log in as **doctor**, open the dashboard, and click **Join call**. Then in A click **Join call**.
